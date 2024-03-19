@@ -1,4 +1,4 @@
-# Basic electronic instruments development Workshop Wiki
+# What is this workshop?
 ![image](https://github.com/Adruino/ESP32_Workshop/assets/11098370/6a6976c4-d18b-4359-a34b-f046a3694910)
 
 Have you ever wondered if it is possible to create a completely new automated electronic device from scratch? Such a device would be capable of performing single and repetitive tasks, like specific long-term measurements.
