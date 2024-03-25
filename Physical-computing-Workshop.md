@@ -419,6 +419,7 @@ WiFiClient  client;
 //****************************************************************************************
 const int oneWireBus = 16;        // GPIO where the DS18B20 is connected to
 const int LED_PIN = 2;            // GPIO where the LED is connected to
+const int BUTTON_PIN = 0;
 const unsigned long myChannelNumber = MY_SECRET_CHANNEL_ID;
 const char * myWriteAPIKey = MY_SECRET_API_KEY;
 float oldTemp;                    // previous temperature measurement used for field display clean
@@ -427,6 +428,8 @@ const unsigned long samplingPeriod = 5000;
 unsigned long thingSpeakStamp = millis();
 const unsigned long thingSpeakPeriod = 60000;
 bool lastWifiStatus = false;
+bool buttonStatus = false;
+int timeout = 120; // seconds to run for
 
 
 //****************************************************************************************
@@ -457,6 +460,15 @@ WiFiManager wm;
 //****************************************************************************************
 // program Functions
 //****************************************************************************************
+void IRAM_ATTR ISR() {
+    detachInterrupt(BUTTON_PIN);
+    Serial.println("Button!");
+    buttonStatus = true;
+    delay(100);
+}
+
+
+
 float readTemp(void){
   digitalWrite(LED_PIN,HIGH);         // Turn on the LED diring temperature reading
   sensors.requestTemperatures();      // Request temperature from sensor
@@ -492,6 +504,17 @@ void updateDisplay(float inData){
 void ActiveWaitMs(unsigned long delayMsTime, float number){
   while(millis() - stamp < delayMsTime){
     wm.process();
+
+    // action when Boot button is pushed
+    if(buttonStatus){       
+      buttonStatus = false;
+      wm.resetSettings();      // delete wifi settings
+      delay(1000);             // wait 1 second
+      ESP.restart();           // restart the device without wifi settings
+      delay(1000);             // just in case
+    }
+
+    // action when Wifi is connected
     if ( WiFi.status() == WL_CONNECTED ){
       if(!lastWifiStatus){
         display.drawBitmap(108, 0, wifiDisable, 20, 17, BLACK);
@@ -501,6 +524,7 @@ void ActiveWaitMs(unsigned long delayMsTime, float number){
         lastWifiStatus = true;
       }
 
+      // Thingseap update timer
       if(millis() - thingSpeakStamp > thingSpeakPeriod){
         thingSpeakStamp = millis();
         
@@ -515,6 +539,7 @@ void ActiveWaitMs(unsigned long delayMsTime, float number){
         
       }
     }else{
+      // action wen wifi is disconnected
       if(lastWifiStatus){
         display.drawBitmap(109, 0, wifiEnable, 18, 17, BLACK);
         display.drawBitmap(108, 0, wifiDisable, 20, 17, WHITE);
@@ -528,6 +553,9 @@ void ActiveWaitMs(unsigned long delayMsTime, float number){
   }
   stamp = millis();
 }
+
+
+
 
 
 
@@ -564,6 +592,8 @@ void setup() {
   // Set controller pin for LED
   pinMode(LED_PIN,OUTPUT); digitalWrite(LED_PIN,LOW);
 
+  pinMode(BUTTON_PIN,INPUT);
+
 
 
   // Wifi manager start
@@ -585,6 +615,9 @@ void setup() {
         display.display();
         //lastWifiStatus = true;
     }
+
+
+    attachInterrupt(BUTTON_PIN, ISR, FALLING);
 }
 
 
@@ -641,8 +674,30 @@ On the last file `secretData.h` you must put your respectives IDs
 ```
 
 
+### Operation
+When you already have your device programed, you sould configure the wifi netwok on it.
+For that you just must turn on your device and if it didn't find a netowork that fit with any available networks, then it will start automaticlally a wifi web server where you can connect by any wifi device
+
+<img src="https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/2c319726-e885-4683-a665-0c11d8db0e1c" width="300" height="600">
+
+If your device do not recognise automatically the sign in portal, you can go to web navigator and go to address 192.168.4.1.
+Then, clic on "Configure WiFi"
+
+<img src="https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/84491bfb-1337-4b47-b709-70487b90ba04" width="300" height="600">
+
+Then, you select the 2.4GHz WiFi network to connect, add the password and then, clic on "Save" and your device will try to connect to configured network. If there is a problem durin the connection, it will start again the captive web portal for a new configuration
+
+<img src="https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/f5578e91-55f3-42ce-a7a3-0bf2fbc57b38" width="300" height="600">
+
+If it's fuccesfully conneced, the configuration wil be automatically store on it's memmory an every time thte devite turn on, it will try to connect to configured network.
+
+If your device is already connected to a network and need to delete its configurations, you only need to push the "Boot" button embedded on the development board.
 
 
+
+Finally!, your data should be available on Thingspeak.
+
+![image](https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/388bf0f5-8935-442b-a0fd-843fe4323a9f)
 
 
 
