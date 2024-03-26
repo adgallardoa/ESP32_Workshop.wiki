@@ -1,33 +1,32 @@
 
-Have you ever wondered if it is possible to create a completely new automated electronic device from scratch? Such a device that would be capable of performing single and repetitive tasks, like specific long-term measurements.
+Have you ever pondered the feasibility of crafting a brand-new automated electronic device from scratch? Picture a device adept at executing both singular and repetitive tasks, such as conducting precise, long-term measurements.
 
-When you need very specific measurements requirements for your studies there is a way called Physical computing.
+When your research necessitates exacting measurement standards, Physical Computing offers a solution.
 
-With the rise of the maker community in the field of electronics, this is becoming easier every day!
-Today, create a new prototype for an automated electronic device. It's almost like a block game, where you buy specific cheap modules through internet vendors or specific scientific grade sensor and then connect each componnent to your system. Finally, write the program with the instructions you want your new device to follow.
+Thanks to the burgeoning maker community in electronics, this process is increasingly accessible. Today, crafting a prototype for an automated electronic device resembles assembling blocks—a matter of acquiring inexpensive modules from online vendors or specialized scientific-grade sensors and integrating each component into your system. Subsequently, you script the program to dictate the actions of your newly minted device.
 
 
 # Goals
 
-This page is a complete gide to succesfully develop a digital thermometer from low cost electronic modules.
-At the end of the experiences you should have your own temperature sensor connected to internet and reporting data.
-The aim of this tutorial is to show the concept of Physical computing to scientific applications and create bridges between customized electronics devices and other differents fields of work or study. 
+This page serves as a comprehensive guide to effectively crafting a digital thermometer using affordable electronic modules. By the end of the journey, you'll have your very own temperature sensor linked to the internet, transmitting data seamlessly.
 
-On this wiki you will have everything you need to know for your make own themometer version.
+The primary objective of this tutorial is to illustrate the concept of Physical Computing within scientific contexts and foster connections between bespoke electronic devices and diverse fields of study or employment.
+
+Within this wiki, you'll find all the necessary information to make your personalized thermometer variant.
 
 
 
 # Requirements
 
-There is some elements you need to carry out this workshop successfully, such:
+To conduct this workshop successfully, several key elements are necessary, including:
 
-* Computer ready to program our device, you can find details here.
+* Computer ready to program our device, you can find details [here](https://github.com/adgallardoa/ESP32_Workshop/wiki/Preparing-Arduino-for-ESP32).
 * ESP32 development board with its USB cable.
-* DS18B20 temperature sensor
-* 1-Wire driver module
-* OLED(I2C) - 0.91 Inch 128X32 Display Module
-* Connection wires
-* Access to internet by a wifi network (recommended)
+* DS18B20 temperature sensor.
+* 1-Wire driver module.
+* OLED(I2C) - 0.91 Inch 128X32 Display Module.
+* Connection wires.
+* Access to internet by a 2.4GHz WiFi network.
 
 last but not least, desire to program.
 
@@ -39,17 +38,18 @@ last but not least, desire to program.
 The most basic program you can carry-out is to control the status of an LED (on - off).
 
 ### Wiring
-On this firts experience, you can controll the embedded LED on the development board withoun connect anything else to the board or you can also connect an external LED + resistor network to controll.
+In this initial experiment, you have two options for controlling the embedded LED on the development board. You can either manipulate the LED without connecting anything else to the board, or you can opt to connect an external LED along with a resistor network for control.
 
-If you choose the fist option, then your board it's ready to program. Then, you must consider the embedded  LED is connected to the GPIO2 of the microcontroller and you cannot change that.
+If you select the first option, your board is ready for programming. However, it's important to note that the embedded LED is linked to GPIO2 of the microcontroller, and this connection cannot be altered.
 
-If you prefer connect an external LED + resistor, then you have to choose a GPIO available on the microcontroller. On this case, I suggest you use the same GPIO2 in order to made the same code example for both cases.
+Alternatively, if you choose to connect an external LED with a resistor, you'll need to designate an available GPIO on the microcontroller. In this case, I recommend utilizing GPIO2 to maintain consistency across both scenarios and facilitate the use of the same code example.
 
-In bellow picture you can find the wiring schematic:
+Below is the wiring schematic for your reference:
 
 ![LED_HELLO_WORLD](https://github.com/Adruino/ESP32_Workshop/assets/11098370/8efd94c5-49c6-4c6e-b447-45cc4b7e56f7)
 
 ### Program
+You can also have access to the updated version of this code [here](https://github.com/adgallardoa/ESP32_Workshop/tree/main/LED_TEST)
 
 ```
 /*
@@ -124,21 +124,23 @@ void loop() {
 
 
 ## 3. Temperature sensor
-You can also connect differents kind of sensors to your develompent borad. On this workshop we will connect a digital temperature sensor model DS18B20, wich is factory calibrated and only require a pull-up resistor as esternal componnents.
+You have the option to connect various types of sensors to your development board. In this workshop, we'll be connecting a digital temperature sensor, specifically the DS18B20 model. This sensor comes factory-calibrated and requires only a pull-up resistor as an external component.
 
-### Wiring
-To simplify the wiring, on this workshop we have replaced the pull-up resistor by a module with re resistor on it.
+##Wiring
+To simplify the wiring process, we've replaced the pull-up resistor with a module that already includes the resistor.
 
-Sometimes the sensor's data wire is withe and some times is yellow. In both cases it's the same funcion.
+The sensor's data wire may appear either white or yellow; however, both colors serve the same function.
 
-For this experience we will connect the data wire to GPIO16 pin of the development board. This pin sometimes is also marked as RX2.
+For this experiment, we'll connect the data wire to GPIO16 on the development board, which is sometimes labeled as RX2.
 
-The wiring should be as shown in below picture.
+Please refer to the diagram below for the correct wiring configuration.
 
 ![ESP32-DS18B20_bb](https://github.com/Adruino/ESP32_Workshop/assets/11098370/764cedb0-9c3c-4237-b49e-d89713811494)
 
 ### Program
 On this example we will start using external libraries, such `OneWire.h` and `DallasTemperature.h`. So please make sure you have instaled those libraries before compile the code.
+
+You can have access to the most updated version of the code [here](https://github.com/adgallardoa/ESP32_Workshop/tree/main/DS18B20_Test).
 
 ```
 /*
@@ -191,12 +193,14 @@ void loop() {
 }
 ```
 
-After compile this code and uploaded to the  microntroller, you sould see the temperature deta in °C updates every 5 seconds.
+After compile this code and uploaded to the  microntroller, you sould see the temperature deta in °C updates every 5 seconds on serial monitor.
+
+![image](https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/79633461-c57a-4b36-b765-22362587c072)
+
 
 
 ## 4. OLED display module
-For previus experience. If you do not have acces to a  computer, then you will not be able to see the temperature data. In those cases a small and simple display its enougth to solve that challenge.
-On this example we will connect an OLED display to our system and then show temerature data on it.
+In previous experiments, if you lack access to a computer, you won't be able to view the temperature data. In such situations, a small and straightforward display is sufficient to address this challenge. In this example, we'll connect an OLED display to our system and then showcase temperature data on it.
 
 
 ### Wiring
@@ -205,6 +209,9 @@ On this example we will connect an OLED display to our system and then show teme
 
 ### Program
 This program uses more external libraries such `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h`, `OneWire.h` and `DallasTemperature.h`. Make sure you alreade have instaled those libraries before compile the code.
+
+You can find updated code [here](https://github.com/adgallardoa/ESP32_Workshop/tree/main/Thermometer_workshop_project).
+
 
 ```
 /*
@@ -346,6 +353,10 @@ void loop() {
 
 At this point you have made your own digital thermometer.
 Contgrats!
+
+
+<img src="https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/9afdce2c-71ca-4cd2-aaf0-d46a87c9f30a" width="300" height="400">
+
 
 
 
