@@ -1,7 +1,14 @@
 This tutorial shows you how to prepare your Arduino IDE for the ESP32 development board.
 
 First things firts!
+
 Remember donwnload and install Arduino IDE on your computer before from [Arduino oficial site](https://www.arduino.cc/en/software).
+
+
+If you feel more confortable with Video tutorials, there is a tons of those on youtube.
+[Here](https://youtu.be/CD8VJl27n94?feature=shared) I share you a good one made by [@SyntheticState](https://www.youtube.com/@SyntheticState).
+
+
 
 # Add ESP32 board source to Arduino IDE
 Open Arduino IDE and go to "File" > "Preferences"
