@@ -386,6 +386,8 @@ In order to "simplify" the readability of the code, it's been splitted into thre
 
 Those three files must be at the same example folder to properly work.
 
+The updated codes but `secretData.h`, are available [here](https://github.com/adgallardoa/ESP32_Workshop/tree/main/Thermometer_workshop_thingspeak).
+
 
 Main Code `Thermometer_workshop_thingspeak.ino`
 
