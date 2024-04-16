@@ -28,6 +28,16 @@ To conduct this workshop successfully, several key elements are necessary, inclu
 * Connection wires.
 * Access to internet by a 2.4GHz WiFi network.
 
+We aso will use some external libraries during this workshop.
+Please install follow libraries on your arduino IDE software:
+* Wire.h  (built-In arduino IDE)
+* Adafruit_GFX.h  (by Adafruit)
+* Adafruit_SSD1306.h  (by Adafruit)
+* OneWire.h (by Jim Studt...)
+* DallasTemperature.h  (by Miles Burton...)
+* WiFiManager.h (by tzapu)
+* WiFi.h (built-In arduino IDE)
+
 last but not least, desire to program.
 
 
