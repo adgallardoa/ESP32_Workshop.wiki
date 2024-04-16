@@ -46,7 +46,8 @@ Alternatively, if you choose to connect an external LED with a resistor, you'll 
 
 Below is the wiring schematic for your reference:
 
-![LED_HELLO_WORLD](https://github.com/Adruino/ESP32_Workshop/assets/11098370/8efd94c5-49c6-4c6e-b447-45cc4b7e56f7)
+![LED_bb](https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/552e9d28-b070-4f34-8ceb-3ae134ad4e98)
+
 
 ### Program
 You can also have access to the updated version of this code [here](https://github.com/adgallardoa/ESP32_Workshop/tree/main/LED_TEST)
@@ -138,7 +139,8 @@ For this experiment, we'll connect the data wire to GPIO16 on the development bo
 
 Please refer to the diagram below for the correct wiring configuration.
 
-![ESP32-DS18B20_bb](https://github.com/Adruino/ESP32_Workshop/assets/11098370/764cedb0-9c3c-4237-b49e-d89713811494)
+![ESP32-DS18B20_bb](https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/b0cbd39d-0466-4ac6-9ac2-ef799990bdc1)
+
 
 ### Program
 On this example we will start using external libraries, such `OneWire.h` and `DallasTemperature.h`. So please make sure you have instaled those libraries before compile the code.
@@ -216,7 +218,7 @@ In previous experiments, if you lack access to a computer, you won't be able to 
 
 
 ### Wiring
-![termometro_Oled_bb](https://github.com/Adruino/ESP32_Workshop/assets/11098370/eaef33ee-bd66-4620-b2c8-3a7ee6a3adf5)
+![termometro_Oled_bb](https://github.com/adgallardoa/ESP32_Workshop/assets/11098370/090225ed-d7a9-4555-aa06-be68f4a22741)
 
 
 ### Program
